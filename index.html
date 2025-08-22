@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.P.A.R.K.: Smart Personal AI Robot Kart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for gradients, spinners, and general aesthetics */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            background-image: radial-gradient(circle, #2a3a50 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .btn-gradient {
+            background-image: linear-gradient(145deg, #4c669f, #2c447a);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-gradient-ai {
+            background-image: linear-gradient(145deg, #a78bfa, #8b5cf6);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient-ai:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-gradient-voice {
+            background-image: linear-gradient(145deg, #34d399, #10b981);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient-voice:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto px-4 py-8 max-w-lg">
+        <!-- Main Title with Gradient Text -->
+        <h1 class="text-4xl font-extrabold text-center mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
+            S.P.A.R.K.
+        </h1>
+        <p class="text-lg text-center text-gray-400 mb-8">Smart Personal AI Robot Kart</p>
+
+        <!-- Status & Connection Section -->
+        <div id="status-display" class="bg-gray-800 p-6 rounded-2xl shadow-2xl text-center mb-8 border border-gray-700">
+            <p id="connection-status" class="text-xl font-bold text-red-500 mb-4">Disconnected</p>
+            <button id="connect-button" class="btn-gradient px-8 py-3 text-white font-bold rounded-full shadow-md transition-all duration-300 transform hover:scale-105">
+                Connect Bluetooth
+            </button>
+        </div>
+
+        <!-- Manual Controls (D-pad) Section -->
+        <div class="bg-gray-800 p-8 rounded-2xl shadow-2xl mb-8 border border-gray-700 text-center">
+            <h2 class="text-2xl font-bold mb-6 text-gray-200">Manual Control</h2>
+            <div class="flex flex-col items-center">
+                <!-- Forward Button -->
+                <button data-command="F" class="control-btn btn-gradient text-white text-3xl font-bold rounded-xl shadow-md p-6 mb-3 w-28 h-28 transform hover:scale-105">
+                    <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                </button>
+                <div class="flex justify-center items-center w-full">
+                    <!-- Left Button -->
+                    <button data-command="L" class="control-btn btn-gradient text-white text-3xl font-bold rounded-xl shadow-md p-6 mx-2 w-28 h-28 transform hover:scale-105">
+                        <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    </button>
+                    <!-- Stop Button -->
+                    <button data-command="S" class="control-btn bg-red-600 hover:bg-red-700 text-white font-bold rounded-full shadow-lg w-32 h-32 flex items-center justify-center transform hover:scale-105">
+                        STOP
+                    </button>
+                    <!-- Right Button -->
+                    <button data-command="R" class="control-btn btn-gradient text-white text-3xl font-bold rounded-xl shadow-md p-6 mx-2 w-28 h-28 transform hover:scale-105">
+                        <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+                <!-- Backward Button -->
+                <button data-command="B" class="control-btn btn-gradient text-white text-3xl font-bold rounded-xl shadow-md p-6 mt-3 w-28 h-28 transform hover:scale-105">
+                    <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- AI Control Section -->
+        <div class="bg-gray-800 p-8 rounded-2xl shadow-2xl mb-8 border border-gray-700">
+            <h2 class="text-2xl font-bold mb-6 text-center text-gray-200">AI Command</h2>
+            <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <input type="text" id="ai-input" placeholder="Type a command..." class="w-full sm:flex-1 p-4 rounded-xl bg-gray-900 text-white border border-gray-700 focus:outline-none focus:border-purple-500 transition-colors duration-300">
+                <button id="ai-button" class="btn-gradient-ai px-8 py-3 text-white font-bold rounded-full shadow-md transition-all duration-300 w-full sm:w-auto transform hover:scale-105 flex items-center justify-center">
+                    <span id="ai-button-text">Ask AI</span>
+                    <span id="ai-spinner" class="spinner ml-2 hidden"></span>
+                </button>
+            </div>
+            <!-- Voice Control Button -->
+            <button id="voice-button" class="btn-gradient-voice mt-6 px-8 py-3 text-white font-bold rounded-full shadow-md transition-all duration-300 w-full transform hover:scale-105 flex items-center justify-center">
+                <span id="voice-button-text">Voice Control</span>
+                <span id="voice-spinner" class="spinner ml-2 hidden"></span>
+            </button>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="bg-gray-800 p-6 rounded-2xl shadow-2xl border border-gray-700">
+            <h2 class="text-2xl font-bold mb-4 text-gray-200">Activity Log</h2>
+            <div id="log" class="bg-gray-900 p-4 rounded-xl h-48 overflow-y-auto text-sm text-gray-400">
+                <!-- Log messages will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Core Application Logic ---
+
+        // Configuration for the Bluetooth and API services
+        const API_KEY = "AIzaSyCIeFWtQqvGMCOn8pygwI-sOYMNN5LQ0gg"; // Your Gemini API key goes here
+        const UART_SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e'; // Common UUID for HC-05/06
+        const UART_RX_CHARACTERISTIC_UUID = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+        const UART_TX_CHARACTERISTIC_UUID = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+
+        // UI element references
+        const connectButton = document.getElementById('connect-button');
+        const connectionStatus = document.getElementById('connection-status');
+        const aiInput = document.getElementById('ai-input');
+        const aiButton = document.getElementById('ai-button');
+        const voiceButton = document.getElementById('voice-button');
+        const controlButtons = document.querySelectorAll('.control-btn');
+        const logContainer = document.getElementById('log');
+
+        const aiButtonText = document.getElementById('ai-button-text');
+        const voiceButtonText = document.getElementById('voice-button-text');
+        const aiSpinner = document.getElementById('ai-spinner');
+        const voiceSpinner = document.getElementById('voice-spinner');
+
+        // Bluetooth variables
+        let device = null;
+        let rxCharacteristic = null;
+
+        // --- Bluetooth & Command Sending ---
+
+        /**
+         * Sends a single command via Bluetooth.
+         * @param {string} command The single character command to send (e.g., 'F').
+         */
+        async function sendCommand(command) {
+            if (!rxCharacteristic) {
+                logMessage('Error: Bluetooth device not connected.', 'red');
+                return;
+            }
+            const encoder = new TextEncoder();
+            const data = encoder.encode(command);
+            try {
+                await rxCharacteristic.writeValue(data);
+                logMessage(`Command sent: '${command}'`, 'green');
+            } catch (error) {
+                logMessage(`Error sending command '${command}': ${error.message}`, 'red');
+            }
+        }
+
+        /**
+         * A simple delay function to pace sequential commands.
+         * @param {number} ms The delay in milliseconds.
+         */
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        /**
+         * Connects to the Bluetooth device.
+         */
+        async function connectBluetooth() {
+            try {
+                updateStatus('Connecting...', 'yellow');
+                logMessage('Attempting to connect to Bluetooth...', 'yellow');
+
+                // Request the user to select a device with the specified service
+                logMessage('Requesting Bluetooth device...');
+                device = await navigator.bluetooth.requestDevice({
+                    filters: [{ services: [UART_SERVICE_UUID] }],
+                });
+                logMessage('Device selected. Connecting to GATT server...');
+
+                // Connect to the device's GATT server
+                const server = await device.gatt.connect();
+                logMessage('GATT server connected. Getting primary service...');
+
+                const service = await server.getPrimaryService(UART_SERVICE_UUID);
+                logMessage('Service found. Getting RX characteristic...');
+
+                rxCharacteristic = await service.getCharacteristic(UART_RX_CHARACTERISTIC_UUID);
+                logMessage('RX characteristic found. Getting TX characteristic...');
+
+                // Note: We don't need the TX characteristic for this app, but it's good practice to get it
+                // and check if it's available.
+                const txCharacteristic = await service.getCharacteristic(UART_TX_CHARACTERISTIC_UUID);
+                logMessage('TX characteristic found. Connection successful!', 'green');
+
+
+                updateStatus('Connected', 'green');
+                logMessage(`Connected to device: ${device.name}`, 'green');
+
+                // Set up event listeners for manual control buttons
+                controlButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const command = button.dataset.command;
+                        sendCommand(command);
+                        logMessage(`Manual command pressed: ${command}`);
+                    });
+                });
+
+            } catch (error) {
+                logMessage(`Bluetooth connection failed: ${error.message}`, 'red');
+                updateStatus('Disconnected', 'red');
+            }
+        }
+
+        // --- AI Integration ---
+
+        /**
+         * Sends a user prompt to the AI and executes the returned command sequence.
+         * @param {string} userPrompt The natural language command from the user.
+         */
+        async function askAI(userPrompt) {
+            if (!userPrompt.trim()) return;
+
+            updateStatus('Asking AI...', 'yellow');
+            aiButton.disabled = true;
+            voiceButton.disabled = true;
+            aiSpinner.classList.remove('hidden');
+
+            logMessage(`Sending to AI: "${userPrompt}"`);
+
+            // Construct the prompt for the AI model
+            const prompt = `You are a translator for a robot car. The user will give you a natural language command. Your only job is to translate that command into a string of single-character commands. Do not add any other text, just the command string. The commands and their characters are: Forward: 'F', Backward: 'B', Left: 'L', Right: 'R', Stop: 'S'. Use a sequence of characters to represent longer or more complex movements (e.g., 'go forward a bit' could be 'FF'). If the user's command is invalid or you cannot determine an appropriate sequence, respond with 'X'.\nUser command: ${userPrompt}`;
+
+            const payload = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {
+                    "temperature": 0.1,
+                    "topK": 1,
+                    "topP": 0.1,
+                    "maxOutputTokens": 30, // Increased token limit for longer sequences
+                    "stopSequences": [],
+                },
+            };
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                if (result.candidates && result.candidates.length > 0) {
+                    const aiResponseText = result.candidates[0].content.parts[0].text.trim().toUpperCase();
+
+                    if (aiResponseText === 'X') {
+                        logMessage('AI could not map command.', 'red');
+                    } else {
+                        logMessage(`AI response: '${aiResponseText}'`, 'yellow');
+                        // Iterate through the command string and send each command sequentially
+                        for (const command of aiResponseText) {
+                            if (['F', 'B', 'L', 'R', 'S'].includes(command)) {
+                                logMessage(`Executing command: ${command}`);
+                                await sendCommand(command);
+                                await delay(400); // 400ms delay between commands for smoother movement
+                            } else {
+                                logMessage(`Invalid command in sequence: '${command}'. Skipping.`, 'red');
+                            }
+                        }
+                        logMessage('AI sequence complete.', 'green');
+                    }
+                } else {
+                    logMessage('Invalid AI response received.', 'red');
+                }
+
+            } catch (error) {
+                logMessage(`AI request failed: ${error.message}`, 'red');
+            } finally {
+                aiButton.disabled = false;
+                voiceButton.disabled = false;
+                aiSpinner.classList.add('hidden');
+                aiInput.value = '';
+                setTimeout(() => updateStatus('Connected', 'green'), 2000);
+            }
+        }
+
+        // --- Voice Control ---
+        function startVoiceControl() {
+            // Check for browser support
+            if (!('SpeechRecognition' in window) && !('webkitSpeechRecognition' in window)) {
+                logMessage('Voice not supported in this browser.', 'red');
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false; // Only get one result
+            recognition.lang = 'en-US';
+            recognition.interimResults = false; // Don't show partial results
+
+            updateStatus('Listening...', 'yellow');
+            voiceSpinner.classList.remove('hidden');
+            aiButton.disabled = true;
+            voiceButton.disabled = true;
+
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                logMessage(`Voice command received: "${transcript}"`);
+                askAI(transcript); // Pass the voice transcript to the AI function
+            };
+
+            recognition.onend = function() {
+                aiButton.disabled = false;
+                voiceButton.disabled = false;
+                voiceSpinner.classList.add('hidden');
+            };
+
+            recognition.onerror = function(event) {
+                logMessage(`Speech recognition error: ${event.error}`, 'red');
+                aiButton.disabled = false;
+                voiceButton.disabled = false;
+                voiceSpinner.classList.add('hidden');
+            };
+
+            recognition.start();
+        }
+
+
+        // --- UI and Event Handlers ---
+
+        /**
+         * Updates the main connection status display.
+         * @param {string} message The message to display.
+         * @param {string} color The color of the message (e.g., 'red', 'green', 'yellow').
+         */
+        function updateStatus(message, color = 'white') {
+            connectionStatus.textContent = message;
+            connectionStatus.style.color = color;
+        }
+
+        /**
+         * Adds a message to the activity log.
+         * @param {string} message The message to log.
+         * @param {string} color The text color (optional).
+         */
+        function logMessage(message, color = 'gray') {
+            const logItem = document.createElement('p');
+            logItem.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logItem.style.color = color;
+            logContainer.appendChild(logItem);
+            // Auto-scroll to the bottom
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        // Event Listeners for user interaction
+        connectButton.addEventListener('click', connectBluetooth);
+        aiButton.addEventListener('click', () => askAI(aiInput.value));
+        aiInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                askAI(aiInput.value);
+            }
+        });
+        voiceButton.addEventListener('click', startVoiceControl);
+
+        // Initial log message on page load
+        logMessage('App loaded. Connect to your robot to get started.');
+    </script>
+</body>
+</html>
